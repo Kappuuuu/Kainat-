@@ -3,478 +3,393 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year Kainat ✨</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kainat | 2027 ✨</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
- background:#fffaf0;
- color:#5c4727;
- font-family:Georgia,serif;
- overflow-x:hidden;
+ background:#fffaf0;color:#594526;
+ font-family:Georgia,serif;overflow-x:hidden;
 }
-.page{
- min-height:100vh;
- display:none;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:35px 20px;
- position:relative;
+:root{--gold:#bd9548;--light:#f5e8c9;--cream:#fffaf0}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+.hero{
+ min-height:100svh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:30px 20px;
+ background:radial-gradient(ellipse at center,#fff 0%,#fffaf0 55%,#f0e2c2 100%);
 }
-.page.active{display:flex;animation:show 1s}
-@keyframes show{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-.container{width:100%;max-width:550px;margin:auto}
-.gold{color:#bd913d}
-.kicker{
- font:11px Arial;
- letter-spacing:4px;
- color:#b38a42;
- text-transform:uppercase;
-}
-h1{
- font-size:clamp(43px,12vw,75px);
- color:#a77b2d;
- margin:25px 0;
- line-height:1.12;
-}
-h2{font-size:36px;color:#a77b2d;margin:20px 0}
-p{font:15px/1.9 Arial,sans-serif;color:#796444}
-.line{
- width:90px;height:2px;
- background:#d6b66e;
- margin:22px auto;
-}
+.wrap{width:100%;max-width:570px;margin:auto}
+.eyebrow{font:11px Arial;letter-spacing:5px;color:#a78340;text-transform:uppercase}
+h1{font-size:clamp(48px,12vw,80px);color:#aa8136;line-height:1.12;margin:24px 0}
+h2{font-size:clamp(30px,8vw,43px);color:#a67c34;margin:18px 0}
+h3{color:#a67c34;margin:12px 0}
+p{font:15px/1.9 Arial,sans-serif;color:#796648}
+.goldline{width:95px;height:2px;background:linear-gradient(90deg,transparent,#c49b4c,transparent);margin:23px auto}
 .btn{
- background:linear-gradient(135deg,#f8e6b9,#fff);
- border:1px solid #c9a65d;
- border-radius:30px;
- color:#77551f;
- padding:14px 25px;
- margin-top:22px;
- font-size:14px;
- cursor:pointer;
- box-shadow:0 5px 20px #b28a3630;
+ display:inline-block;padding:14px 25px;border:1px solid #c9a65d;
+ border-radius:35px;background:linear-gradient(135deg,#fff,#f2e3bf);
+ color:#77551f;margin:18px 5px 0;cursor:pointer;font-size:14px;
+ box-shadow:0 6px 25px #9b77251c;transition:.3s;
 }
 .btn:active{transform:scale(.96)}
-.decor{font-size:28px;letter-spacing:9px;color:#c39b4f}
-.footer{font:11px Arial;color:#b29b71;margin-top:35px}
+.star{font-size:28px;letter-spacing:10px;color:#c49b4c}
+.section{padding:90px 20px;text-align:center;min-height:80vh;display:flex;align-items:center}
+.section:nth-child(even){background:#fffdf7}
+.section:nth-child(odd){background:#fdf7e9}
+.small{font:12px Arial;color:#a38b60}
+footer{padding:35px;text-align:center;font:12px Arial;color:#a38b60}
 
-/* PHOTO GALLERY */
-.gallery{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:25px 0;
-}
+/* GIFT */
+.gift{font-size:100px;display:inline-block;cursor:pointer;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-13px)}}
+#giftMessage{display:none;margin:20px auto;padding:20px;background:#fff;border:1px solid #e5ce98;border-radius:17px;animation:appear .7s}
+@keyframes appear{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+/* PHOTOS */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:27px 0}
 .gallery img{
- width:100%;
- height:220px;
- object-fit:cover;
- border-radius:15px;
- border:2px solid #dfc78f;
- box-shadow:0 5px 15px #8e6b2b20;
- transition:.3s;
+ width:100%;height:230px;object-fit:cover;border-radius:15px;
+ border:2px solid #ddc58c;box-shadow:0 8px 20px #8e6b2b20;
+ cursor:pointer;transition:.35s;
 }
-.gallery img:active{transform:scale(.97)}
+.gallery img:active{transform:scale(.96)}
+#viewer{
+ display:none;position:fixed;inset:0;background:#17130feF;
+ z-index:20;align-items:center;justify-content:center;padding:20px;
+}
+#viewer img{max-width:100%;max-height:80vh;border-radius:15px}
+#viewer span{position:absolute;top:20px;right:25px;color:white;font:30px Arial}
+
+/* TIMELINE */
+.timeline{text-align:left;margin:30px auto;max-width:430px;border-left:2px solid #c9a65d;padding-left:23px}
+.event{position:relative;padding:0 0 30px}
+.event:before{content:"";position:absolute;left:-30px;top:4px;width:12px;height:12px;background:#c49b4c;border-radius:50%}
+.event h3{font-size:18px}
+.event p{font-size:14px}
 
 /* LETTER */
-.letter{
- background:#fffef9;
- border:1px solid #e6d3a5;
- border-radius:20px;
- padding:25px 20px;
- text-align:left;
- box-shadow:0 10px 35px #8e6b2b15;
+.envelope{
+ margin:30px auto;padding:35px 20px;max-width:420px;
+ border:1px solid #d6bd80;border-radius:12px;
+ background:linear-gradient(145deg,#fff,#f2e4c4);
+ box-shadow:0 12px 35px #98742b20;cursor:pointer;
 }
-.letter p{
- font:16px/1.9 Georgia,serif;
- margin-bottom:15px;
-}
+.envelope .seal{font-size:48px}
+#letter{display:none;text-align:left;background:#fffdf8;padding:25px;border:1px solid #e5d5ad;border-radius:15px;animation:appear .7s}
+#letter p{font:16px/1.9 Georgia,serif;margin:13px 0}
 
-/* WISH CARDS */
-.wishes{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:25px 0;
+/* WISH */
+.wishcard{
+ background:linear-gradient(145deg,#fff,#f4e7c8);
+ padding:35px 20px;border:1px solid #dfc58b;border-radius:20px;
+ margin:25px auto;max-width:440px;min-height:160px;
+ display:flex;align-items:center;justify-content:center;
 }
-.wish{
- background:linear-gradient(145deg,#fff,#f8edcf);
- border:1px solid #e5d09c;
- border-radius:15px;
- padding:22px 10px;
-}
-.wish span{font-size:27px}
-.wish p{font-size:13px;margin-top:10px}
+#wishText{font:18px/1.7 Georgia;color:#88652c}
 
 /* SECRET */
-#secret{
- display:none;
- background:#fffdf6;
- border:1px solid #dfc78f;
- padding:22px;
- border-radius:15px;
- margin-top:20px;
- animation:show 1s;
-}
-#secret p{font-size:16px}
+#secret{display:none;padding:25px;background:#fff;border:1px solid #e3cb91;border-radius:18px;margin-top:22px;animation:appear .8s}
 
 /* FIREWORKS */
-#fireworks{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:5;
-}
+#fireworks{position:fixed;inset:0;z-index:10;pointer-events:none}
 </style>
 </head>
-
 <body>
 
+<canvas id="particles"></canvas>
 <canvas id="fireworks"></canvas>
 
-<!-- PAGE 1 -->
-<section class="page active" id="p1">
-<div class="container">
-
-<div class="decor">✧ ✦ ✧</div>
-<div class="kicker">A little surprise for someone special</div>
-
+<!-- 1 WELCOME -->
+<section class="hero" id="home">
+<div class="wrap">
+<div class="star">✧ ✦ ✧</div>
+<div class="eyebrow">A special gift made for you</div>
 <h1>Happy New<br>Year Kainat</h1>
-
-<div class="line"></div>
-
-<p>
-A new year, a new beginning and another
-365 days full of opportunities.
-</p>
-
-<h3 style="color:#a77b2d;margin-top:22px">
-Aur uss chutiye Prithvi ko bhool jaa 😂
-</h3>
-
-<p style="margin-top:12px">
-2027 is your year. Keep smiling!
-</p>
-
-<button class="btn" onclick="go(2)">
-Open Your Surprise ✨
-</button>
-
-<div class="footer">Made with friendship ❤️</div>
+<div class="goldline"></div>
+<p>A new chapter. A new beginning. And a little surprise made just for you.</p>
+<h3>Aur uss chutiye Prithvi ko bhool jaa 😂</h3>
+<p>2027 is going to be YOUR year.</p>
+<button class="btn" onclick="go('gift')">Enter Your Surprise ✨</button>
+<p class="small" style="margin-top:30px">Scroll down to explore your gift ↓</p>
 </div>
 </section>
 
+<!-- 2 GIFT -->
+<section class="section" id="gift">
+<div class="wrap">
+<div class="eyebrow">Something is waiting for you</div>
+<h2>A Little Present 🎁</h2>
+<p>I have something special for you. But first, open your gift!</p>
+<div class="gift" onclick="openGift()">🎁</div>
+<div id="giftMessage">
+<h3>Surprise! 💛</h3>
+<p>The best gifts aren't always wrapped in boxes. Sometimes they're just little moments that make us smile.</p>
+</div>
+<button class="btn" onclick="go('memories')">See Your Memories →</button>
+</div>
+</section>
 
-<!-- PAGE 2 -->
-<section class="page" id="p2">
-<div class="container">
-
-<div class="kicker">Our little collection</div>
-<h2>Beautiful Memories 📸</h2>
-
-<p>
-Some moments deserve to be remembered forever.
-Here are a few little memories for you.
-</p>
-
+<!-- 3 PHOTOS -->
+<section class="section" id="memories">
+<div class="wrap">
+<div class="eyebrow">Captured little moments</div>
+<h2>Your Memory Gallery 📸</h2>
+<p>Four pictures. A thousand little stories.</p>
 <div class="gallery">
-<img src="Screenshot_20261216-164624_1.png" alt="Memory 1">
-<img src="Screenshot_20261216-164633_1.png" alt="Memory 2">
-<img src="Screenshot_20261216-164631_1.png" alt="Memory 3">
-<img src="Screenshot_20261216-164627.png" alt="Memory 4">
+<img src="Screenshot_20261216-164624_1.png" onclick="zoom(this.src)" alt="Memory 1">
+<img src="Screenshot_20261216-164633_1.png" onclick="zoom(this.src)" alt="Memory 2">
+<img src="Screenshot_20261216-164631_1.png" onclick="zoom(this.src)" alt="Memory 3">
+<img src="Screenshot_20261216-164627.png" onclick="zoom(this.src)" alt="Memory 4">
 </div>
-
-<p>Every picture has its own little story. 💛</p>
-
-<button class="btn" onclick="go(3)">
-Read Your Letter 💌
-</button>
-
+<p class="small">Tap any photo to see it bigger.</p>
+<button class="btn" onclick="go('timeline')">A Little More →</button>
 </div>
 </section>
 
+<!-- PHOTO VIEWER -->
+<div id="viewer" onclick="this.style.display='none'">
+<span>×</span><img id="bigPhoto" src="">
+</div>
 
-<!-- PAGE 3 -->
-<section class="page" id="p3">
-<div class="container">
+<!-- 4 TIMELINE -->
+<section class="section" id="timeline">
+<div class="wrap">
+<div class="eyebrow">Our friendship corner</div>
+<h2>Little Things That Matter</h2>
+<p>Friendship isn't about perfect moments. It's about making ordinary moments memorable.</p>
+<div class="timeline">
+<div class="event">
+<h3>🌸 The Beginning</h3>
+<p>Every friendship has a beginning. And every beginning can become a beautiful story.</p>
+</div>
+<div class="event">
+<h3>😂 The Random Laughs</h3>
+<p>Those silly conversations and random jokes that make an ordinary day better.</p>
+</div>
+<div class="event">
+<h3>💛 The Good Wishes</h3>
+<p>Even when life gets busy, wishing happiness for someone never gets old.</p>
+</div>
+<div class="event">
+<h3>✨ A New Chapter</h3>
+<p>Now it's time to make 2027 another beautiful chapter.</p>
+</div>
+</div>
+<button class="btn" onclick="go('letter')">Read My Letter 💌</button>
+</div>
+</section>
 
-<div class="decor">💌</div>
-<div class="kicker">A letter from my heart</div>
-
-<h2>Dear Kainat</h2>
-
-<div class="letter">
-
+<!-- 5 LETTER -->
+<section class="section" id="letter">
+<div class="wrap">
+<div class="eyebrow">A message from me</div>
+<h2>Something From My Heart</h2>
+<p>There's a letter waiting for you. Tap the envelope to open it.</p>
+<div class="envelope" onclick="openLetter()">
+<div class="seal">💌</div>
+<h3>To: Kainat</h3>
+<p>Open when you're ready...</p>
+</div>
+<div id="letter">
 <p>Dear Kainat,</p>
-
-<p>
-Happy New Year! ❤️
-I hope this year brings you more happiness
-than you can ever imagine.
-</p>
-
-<p>
-I don't know what 2027 has planned for us,
-but I genuinely hope it gives you beautiful
-memories, peaceful days and countless reasons
-to smile.
-</p>
-
-<p>
-Never underestimate yourself.
-You are stronger than you think and you deserve
-all the good things life has to offer.
-</p>
-
-<p>
-Thank you for being my friend.
-Let's make more memories, laugh at stupid jokes
-and enjoy all those little moments.
-</p>
-
-<p>
-And please remember one thing:
-Never let anyone make you feel less
-than what you are worth.
-</p>
-
-<p>
-Stay happy, stay blessed and keep shining.
-</p>
-
-<p>
-With lots of good wishes,<br>
-<b>Your Friend ❤️</b>
-</p>
-
+<p>Happy New Year! ❤️</p>
+<p>I hope 2027 brings you more happiness than you can imagine. I hope you find reasons to smile even on difficult days, and courage to follow every dream you have.</p>
+<p>Thank you for being a part of my life. I hope we keep making silly memories, having random conversations and laughing at things nobody else understands.</p>
+<p>Always remember that your happiness matters. Never let anybody make you doubt your worth. Leave the unnecessary drama in the past and give yourself a fresh start.</p>
+<p>May this year bring you success, peace, good health and genuine people.</p>
+<p>And haan, mujhe pareshan karna band mat karna 😂</p>
+<p>With lots of good wishes,<br><b>Your Friend ❤️</b></p>
 </div>
-
-<button class="btn" onclick="go(4)">
-I Have Something More 🎁
-</button>
-
+<button class="btn" onclick="go('wishes')">Your Wish Jar →</button>
 </div>
 </section>
 
+<!-- 6 WISH JAR -->
+<section class="section" id="wishes">
+<div class="wrap">
+<div class="eyebrow">Pick a little happiness</div>
+<h2>Your 2027 Wish Jar ✨</h2>
+<p>Every click brings you a new wish. Let's see what the universe has for you.</p>
+<div class="wishcard"><div id="wishText">Press the button and open a little wish for yourself. 🌷</div></div>
+<button class="btn" onclick="newWish()">Open A Wish ✨</button>
+<button class="btn" onclick="go('secret')">One Last Secret →</button>
+</div>
+</section>
 
-<!-- PAGE 4 -->
-<section class="page" id="p4">
-<div class="container">
-
-<div class="decor">✨ 🎁 ✨</div>
-
-<div class="kicker">A little surprise</div>
-<h2>One Secret Message</h2>
-
-<p>
-Before you leave, there is something
-I want you to read.
-</p>
-
-<button class="btn" onclick="reveal()">
-Open Your Secret ❤️
-</button>
-
+<!-- 7 SECRET -->
+<section class="section" id="secret">
+<div class="wrap">
+<div class="eyebrow">Just between friends</div>
+<h2>A Secret For You 🤫</h2>
+<p>One final message is waiting. Are you ready?</p>
+<div style="font-size:55px;margin:25px">🎀</div>
+<button class="btn" onclick="revealSecret()">Reveal My Secret ❤️</button>
 <div id="secret">
-<div style="font-size:35px">🌷</div>
-<p>
-Kainat, no matter how many people enter
-or leave our lives, I hope you never lose
-your beautiful smile.
-
-You deserve a life full of happiness,
-success and genuine people.
-
-And one last thing...
-
-2027 mein bhi pareshan karna band mat karna 😂❤️
-</p>
+<h3>You Are Special!</h3>
+<p>Life is too short to waste your smile on people who don't appreciate it. Keep your standards high, your heart kind and your dreams even bigger.</p>
+<p>And please remember: 2027 mein bhi apni bakwaas aur meri beizzati jaari rakhna 😂💛</p>
 </div>
-
-<button class="btn" onclick="go(5)">
-The Final Surprise 🎆
-</button>
-
+<button class="btn" onclick="go('final')">Let's Celebrate 🎆</button>
 </div>
 </section>
 
-
-<!-- PAGE 5 -->
-<section class="page" id="p5">
-<div class="container">
-
-<div class="decor">✦ ✧ ✦</div>
-
-<div class="kicker">My wishes for your 2027</div>
-
-<h2>A Golden Year Ahead</h2>
-
-<div class="wishes">
-
-<div class="wish">
-<span>🌸</span>
-<p>May you find happiness in little things.</p>
-</div>
-
-<div class="wish">
-<span>⭐</span>
-<p>May all your dreams move closer.</p>
-</div>
-
-<div class="wish">
-<span>🕊️</span>
-<p>May your heart always find peace.</p>
-</div>
-
-<div class="wish">
-<span>💛</span>
-<p>May you always be surrounded by genuine people.</p>
-</div>
-
-</div>
-
-<div class="line"></div>
-
-<h1 style="font-size:55px">
-Happy 2027!
-</h1>
-
-<p>
-Kainat, this year is yours.
-Make it beautiful. ❤️
-</p>
-
-<button class="btn" onclick="celebrate()">
-Celebrate Again 🎇
-</button>
-
-<button class="btn" onclick="go(1)">
-Replay From Beginning
-</button>
-
-<div class="footer">
-A little website, a lot of good wishes.
-</div>
-
+<!-- 8 FINAL -->
+<section class="hero" id="final">
+<div class="wrap">
+<div class="star">✦ ✧ ✦</div>
+<div class="eyebrow">A beautiful new beginning</div>
+<h1>Cheers To<br>2027!</h1>
+<div class="goldline"></div>
+<p>May your days be brighter, your dreams bigger and your heart happier.</p>
+<h2>Happy New Year, Kainat! ❤️</h2>
+<p>You deserve a golden year.</p>
+<button class="btn" onclick="celebrate()">Launch Fireworks 🎆</button>
+<button class="btn" onclick="go('home')">Replay The Surprise</button>
+<footer>Made with friendship & good wishes ✨</footer>
 </div>
 </section>
-
 
 <script>
 
-/* PAGE NAVIGATION */
-
-function go(n){
- document.querySelectorAll('.page')
- .forEach(p=>p.classList.remove('active'));
-
- document.getElementById('p'+n)
- .classList.add('active');
-
- window.scrollTo(0,0);
-
- if(n===5) celebrate();
+/* NAVIGATION */
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 
-/* SECRET MESSAGE */
+/* GIFT */
+function openGift(){
+ document.getElementById('giftMessage').style.display='block';
+}
 
-function reveal(){
+/* PHOTO ZOOM */
+function zoom(src){
+ document.getElementById('bigPhoto').src=src;
+ document.getElementById('viewer').style.display='flex';
+}
+
+/* LETTER */
+function openLetter(){
+ document.getElementById('letter').style.display='block';
+}
+
+/* SECRET */
+function revealSecret(){
  document.getElementById('secret').style.display='block';
 }
 
-/* FIREWORKS */
+/* WISH GENERATOR */
+const wishes=[
+"May your dreams turn into beautiful realities. 🌟",
+"May you find happiness in the smallest moments. 🌷",
+"May you always have the courage to start again. 💛",
+"May your hard work bring you amazing success. ✨",
+"May you meet people who genuinely value you. 🕊️",
+"May every difficult day lead to a brighter one. 🌸",
+"May you never lose your beautiful smile. ❤️",
+"May 2027 surprise you in the best possible ways. 🎀",
+"May your heart always find peace. 🌙",
+"May your future be brighter than your imagination. ⭐"
+];
 
-const canvas=document.getElementById('fireworks');
-const ctx=canvas.getContext('2d');
-
-let particles=[];
-let running=false;
-
-function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
+let lastWish=-1;
+function newWish(){
+ let n;
+ do{n=Math.floor(Math.random()*wishes.length)}
+ while(n===lastWish);
+ lastWish=n;
+ document.getElementById('wishText').textContent=wishes[n];
 }
-resize();
-window.addEventListener('resize',resize);
+
+/* FLOATING GOLD PARTICLES */
+const pc=document.getElementById('particles');
+const px=pc.getContext('2d');
+let dots=[];
+function size(){
+ pc.width=innerWidth;
+ pc.height=innerHeight;
+}
+size();
+window.addEventListener('resize',size);
+
+for(let i=0;i<45;i++){
+ dots.push({
+ x:Math.random()*innerWidth,
+ y:Math.random()*innerHeight,
+ r:Math.random()*2+1,
+ s:Math.random()*.6+.2
+ });
+}
+function particleLoop(){
+ px.clearRect(0,0,pc.width,pc.height);
+ dots.forEach(d=>{
+ d.y-=d.s;
+ if(d.y<0)d.y=innerHeight;
+ px.fillStyle='rgba(190,148,65,.4)';
+ px.beginPath();
+ px.arc(d.x,d.y,d.r,0,Math.PI*2);
+ px.fill();
+ });
+ requestAnimationFrame(particleLoop);
+}
+particleLoop();
+
+/* FIREWORKS */
+const fc=document.getElementById('fireworks');
+const fx=fc.getContext('2d');
+let sparks=[],fireworkRunning=false;
+
+function resizeFire(){
+ fc.width=innerWidth;
+ fc.height=innerHeight;
+}
+resizeFire();
+window.addEventListener('resize',resizeFire);
 
 function burst(x,y){
-
- for(let i=0;i<75;i++){
-
- let angle=Math.random()*Math.PI*2;
- let speed=1+Math.random()*5;
-
- particles.push({
- x:x,
- y:y,
- vx:Math.cos(angle)*speed,
- vy:Math.sin(angle)*speed,
- life:80,
- size:1+Math.random()*2,
+ for(let i=0;i<85;i++){
+ let a=Math.random()*Math.PI*2;
+ let s=Math.random()*5+1;
+ sparks.push({
+ x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+ life:90,size:Math.random()*2+1,
  color:['#d4a94f','#f3d68b','#fff1c9','#ffffff'][Math.floor(Math.random()*4)]
  });
-
  }
 }
 
-function animate(){
-
- ctx.clearRect(0,0,canvas.width,canvas.height);
-
- particles=particles.filter(p=>p.life>0);
-
- particles.forEach(p=>{
-
+function fireLoop(){
+ fx.clearRect(0,0,fc.width,fc.height);
+ sparks=sparks.filter(p=>p.life>0);
+ sparks.forEach(p=>{
  p.x+=p.vx;
  p.y+=p.vy;
- p.vy+=0.035;
+ p.vy+=.035;
  p.life--;
-
- ctx.globalAlpha=p.life/80;
- ctx.fillStyle=p.color;
-
- ctx.beginPath();
- ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
- ctx.fill();
-
+ fx.globalAlpha=p.life/90;
+ fx.fillStyle=p.color;
+ fx.beginPath();
+ fx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ fx.fill();
  });
-
- ctx.globalAlpha=1;
-
- if(running) requestAnimationFrame(animate);
+ fx.globalAlpha=1;
+ if(fireworkRunning)requestAnimationFrame(fireLoop);
 }
 
 function celebrate(){
-
- if(!running){
- running=true;
- animate();
+ if(!fireworkRunning){
+ fireworkRunning=true;
+ fireLoop();
  }
-
- for(let i=0;i<5;i++){
-
+ for(let i=0;i<7;i++){
  setTimeout(()=>{
-
- burst(
- 40+Math.random()*(innerWidth-80),
- 80+Math.random()*(innerHeight*.55)
- );
-
+ burst(30+Math.random()*(innerWidth-60),
+ 70+Math.random()*(innerHeight*.6));
  },i*350);
-
  }
-
 }
 
 </script>
-
 </body>
 </html>
